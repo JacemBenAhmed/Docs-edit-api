@@ -10,7 +10,7 @@ namespace Docs_edits.Data
         }
 
         public DbSet<User> Users { get; set; }
-
+        public DbSet<Document> Documents { get; set; }
 
     }
 }
