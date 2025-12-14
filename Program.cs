@@ -1,4 +1,5 @@
 using Docs_edits.Data;
+using Docs_edits.Repositories;
 using Docs_edits.Services;
 using Google.Apis.Auth.OAuth2;
 using Microsoft.AspNetCore.Authentication.Google;
@@ -65,6 +66,9 @@ builder.Services.AddAuthentication(options =>
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IDocumentRepository, DocumentRepository>();
+builder.Services.AddScoped<IDocumentService, DocumentService>();
+
 
 var app = builder.Build();
 app.MapGet("/", () => " API is working!");
